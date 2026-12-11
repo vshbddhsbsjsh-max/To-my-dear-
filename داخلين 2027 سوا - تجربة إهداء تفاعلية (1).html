@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داخلين 2027 سوا | رسالة من القلب</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cairo & Amiri for Arabic, Outfit & Playfair Display for English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom Theme Variables */
+        :root {
+            --bg-primary: #070913;
+            --bg-secondary: #0f1429;
+            --accent-primary: #f59e0b;
+            --accent-secondary: #fbbf24;
+            --accent-glow: rgba(245, 158, 11, 0.35);
+            --glass-bg: rgba(15, 20, 41, 0.65);
+            --glass-border: rgba(251, 191, 36, 0.22);
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+        }
+
+        /* Theme: Emerald & Pearl */
+        [data-theme="emerald"] {
+            --bg-primary: #041311;
+            --bg-secondary: #082420;
+            --accent-primary: #10b981;
+            --accent-secondary: #6ee7b7;
+            --accent-glow: rgba(16, 185, 129, 0.35);
+            --glass-bg: rgba(8, 36, 32, 0.65);
+            --glass-border: rgba(110, 231, 183, 0.25);
+        }
+
+        /* Theme: Rose Quartz & Twilight */
+        [data-theme="rose"] {
+            --bg-primary: #140814;
+            --bg-secondary: #260f26;
+            --accent-primary: #f43f5e;
+            --accent-secondary: #fda4af;
+            --accent-glow: rgba(244, 63, 94, 0.35);
+            --glass-bg: rgba(38, 15, 38, 0.65);
+            --glass-border: rgba(253, 164, 175, 0.25);
+        }
+
+        /* Theme: Cosmic Purple / Celestial */
+        [data-theme="celestial"] {
+            --bg-primary: #0b061a;
+            --bg-secondary: #170d36;
+            --accent-primary: #a855f7;
+            --accent-secondary: #38bdf8;
+            --accent-glow: rgba(168, 85, 247, 0.35);
+            --glass-bg: rgba(23, 13, 54, 0.65);
+            --glass-border: rgba(168, 85, 247, 0.28);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: 'Cairo', 'Outfit', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.6s ease;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        html[lang="en"] body {
+            font-family: 'Outfit', 'Cairo', sans-serif;
+        }
+
+        .font-poetic {
+            font-family: 'Amiri', 'Playfair Display', serif;
+        }
+
+        html[lang="en"] .font-poetic {
+            font-family: 'Playfair Display', 'Amiri', serif;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .accent-text {
+            color: var(--accent-secondary);
+        }
+
+        .accent-gradient-text {
+            background: linear-gradient(135deg, #ffffff 10%, var(--accent-secondary) 55%, var(--accent-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .accent-btn {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #070913;
+            font-weight: 700;
+            box-shadow: 0 8px 25px var(--accent-glow);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .accent-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px var(--accent-glow);
+        }
+
+        .accent-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Interactive 3D Envelope / Capsule */
+        .capsule-orb {
+            position: relative;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.25), var(--glass-bg) 60%, var(--bg-primary) 100%);
+            border: 1.5px solid var(--glass-border);
+            box-shadow: 0 0 60px var(--accent-glow), inset 0 0 30px var(--accent-glow);
+            animation: floatOrb 5s ease-in-out infinite;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-14px) rotate(1.5deg); }
+        }
+
+        .pulse-ring {
+            position: absolute;
+            inset: -12px;
+            border-radius: 9999px;
+            border: 1px solid var(--accent-secondary);
+            opacity: 0;
+            animation: pulseRing 3s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        .pulse-ring:nth-child(2) {
+            animation-delay: 1.5s;
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.92); opacity: 0.7; }
+            100% { transform: scale(1.28); opacity: 0; }
+        }
+
+        /* Flip Cards for 2027 Shared Wishes */
+        .flip-card {
+            perspective: 1000px;
+            height: 235px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(145deg, var(--bg-secondary), rgba(255,255,255,0.08));
+            border: 1px solid var(--accent-secondary);
+            justify-content: space-between;
+        }
+
+        /* Active Copy Button Success Glow */
+        .copy-success-state {
+            background: linear-gradient(135deg, #059669, #10b981) !important;
+            color: #ffffff !important;
+            border-color: #34d399 !important;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.5) !important;
+        }
+
+        /* Smooth Fade Transitions */
+        .fade-in-up {
+            animation: fadeInUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--glass-border);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body data-theme="gold" class="selection:bg-amber-500/30 selection:text-white">
+
+    <!-- Completely Hidden Background Audio Element (Zero visible player UI/controls on page) -->
+    <audio id="hiddenBgSong" preload="auto" loop playsinline style="display:none;"></audio>
+
+    <!-- Interactive Celestial Sky & Fireworks Canvas -->
+    <canvas id="skyCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Toast Notification Banner (No alert() used) -->
+    <div id="toastBanner" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4">
+        <div class="glass-panel px-5 py-3 rounded-full flex items-center gap-2.5 text-sm font-semibold shadow-2xl border border-white/20">
+            <i data-lucide="sparkles" class="w-4 h-4 accent-text"></i>
+            <span id="toastMessage">تم النسخ! ✓</span>
+        </div>
+    </div>
+
+    <!-- Top Floating Navigation Bar (Only "اصنع نسختك" button in top bar) -->
+    <header class="relative z-30 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-2 flex items-center justify-between gap-2">
+        <!-- Brand Title -->
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center border border-white/15 shrink-0">
+                <span class="font-extrabold text-sm accent-text">27</span>
+            </div>
+            <div>
+                <span id="brandTitle" class="text-sm sm:text-base font-bold tracking-wide block leading-none">داخلين 2027 سوا</span>
+            </div>
+        </div>
+
+        <!-- Single Top Bar Action Button ("اصنع نسختك") -->
+        <div class="flex items-center justify-center">
+            <button type="button" onclick="openCreatorModal()" class="accent-btn px-3.5 sm:px-5 py-2 rounded-full text-xs sm:text-sm flex items-center gap-1.5 whitespace-nowrap">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span id="headerSendBtnText">اصنع نسختك</span>
+            </button>
+        </div>
+
+        <!-- Right Controls: Theme Switcher, Sound Mute/Unmute, Language -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+            <!-- Theme Color Dots -->
+            <div class="hidden md:flex items-center gap-1.5 glass-panel px-2.5 py-1.5 rounded-full">
+                <button type="button" onclick="setTheme('gold')" title="Royal Gold" class="w-4 h-4 rounded-full bg-amber-400 hover:scale-110 transition"></button>
+                <button type="button" onclick="setTheme('emerald')" title="Emerald Pearl" class="w-4 h-4 rounded-full bg-emerald-400 hover:scale-110 transition"></button>
+                <button type="button" onclick="setTheme('rose')" title="Rose Twilight" class="w-4 h-4 rounded-full bg-rose-400 hover:scale-110 transition"></button>
+                <button type="button" onclick="setTheme('celestial')" title="Celestial Sky" class="w-4 h-4 rounded-full bg-sky-400 hover:scale-110 transition"></button>
+            </div>
+
+            <!-- Sound Mute/Unmute Toggle -->
+            <button id="soundToggleBtn" type="button" onclick="toggleSound()" class="glass-panel p-2.5 rounded-full hover:bg-white/10 transition" aria-label="Toggle Sound">
+                <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4 accent-text"></i>
+            </button>
+
+            <!-- Language Toggle -->
+            <button id="langToggleBtn" type="button" onclick="toggleLanguage()" class="glass-panel px-3 py-2 rounded-full text-xs font-bold hover:bg-white/10 transition">
+                EN
+            </button>
+        </div>
+    </header>
+
+    <!-- STAGE 1: THE SEALED 2027 CAPSULE CIRCLE -->
+    <main id="sealedCapsuleStage" class="relative z-20 min-h-[calc(100vh-80px)] flex flex-col items-center justify-center px-4 py-8 text-center">
+
+        <!-- Live Countdown Pill -->
+        <div class="glass-panel px-4 py-2 rounded-full mb-8 inline-flex items-center gap-3 text-xs sm:text-sm border border-white/10">
+            <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+            </span>
+            <span id="countdownLabel" class="text-slate-300">العد التنازلي لبداية 2027:</span>
+            <div id="miniCountdown" class="font-mono font-bold accent-text tracking-wider" dir="ltr">
+                --d : --h : --m : --s
+            </div>
+        </div>
+
+        <!-- Interactive Glowing Capsule Circle -->
+        <div onclick="openCapsule()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCapsule();}" class="capsule-orb w-64 h-64 sm:w-72 sm:h-72 rounded-full flex flex-col items-center justify-center p-6 cursor-pointer group select-none my-2">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring"></div>
+
+            <div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                <i data-lucide="mail-open" class="w-7 h-7 accent-text"></i>
+            </div>
+
+            <span id="capsuleBadge" class="text-xs uppercase tracking-widest text-slate-300 mb-1">رسالة خاصة لأغلى الناس</span>
+            <h1 id="sealedRecipientName" class="text-2xl sm:text-3xl font-black accent-gradient-text leading-tight mb-2 line-clamp-2">
+                أغلى الناس
+            </h1>
+            <p id="sealedSenderHint" class="text-xs text-slate-300/90 mb-4">
+                من <span id="sealedSenderName" class="font-bold text-white">شخص بيحبك</span> • قبل ما ندخل 2027
+            </p>
+
+            <span id="tapToOpenText" class="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-1.5 rounded-full bg-white/10 border border-white/20 group-hover:bg-white/20 transition">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 accent-text"></i>
+                <span>اضغط لفتح الرسالة</span>
+            </span>
+        </div>
+
+        <!-- Subtle Mobile Theme Switcher -->
+        <div class="flex md:hidden items-center gap-3 glass-panel px-4 py-2 rounded-full mt-8">
+            <span class="text-[11px] text-slate-400" id="mobileThemeLabel">المظهر:</span>
+            <button type="button" onclick="setTheme('gold')" class="w-4 h-4 rounded-full bg-amber-400"></button>
+            <button type="button" onclick="setTheme('emerald')" class="w-4 h-4 rounded-full bg-emerald-400"></button>
+            <button type="button" onclick="setTheme('rose')" class="w-4 h-4 rounded-full bg-rose-400"></button>
+            <button type="button" onclick="setTheme('celestial')" class="w-4 h-4 rounded-full bg-sky-400"></button>
+        </div>
+    </main>
+
+    <!-- STAGE 2: THE UNVEILED 2027 GREETING EXPERIENCE -->
+    <main id="mainGreetingStage" class="hidden relative z-20 max-w-4xl mx-auto px-4 sm:px-6 pt-4 pb-20">
+
+        <!-- Hero Greeting Card -->
+        <section class="glass-panel rounded-3xl p-6 sm:p-10 md:p-12 text-center relative overflow-hidden fade-in-up">
+            <!-- Decorative Corner Glow -->
+            <div class="absolute -top-24 -right-24 w-56 h-56 rounded-full blur-3xl opacity-30 pointer-events-none" style="background: var(--accent-primary);"></div>
+            <div class="absolute -bottom-24 -left-24 w-56 h-56 rounded-full blur-3xl opacity-20 pointer-events-none" style="background: var(--accent-secondary);"></div>
+
+            <!-- Relationship Pill -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/15 text-xs sm:text-sm font-semibold accent-text mb-5">
+                <i data-lucide="heart" class="w-3.5 h-3.5 fill-current"></i>
+                <span id="displayRelation">رفيق الدرب وصديق العمر</span>
+            </div>
+
+            <!-- Big 2027 Typography & Opening Phrase -->
+            <div class="mb-4">
+                <p id="enteringYearSubtitle" class="text-sm sm:text-base text-slate-300 font-medium mb-1">داخلين مع بعض سنة</p>
+                <h1 class="text-6xl sm:text-7xl md:text-8xl font-black tracking-tight accent-gradient-text select-none leading-none py-1">
+                    2027
+                </h1>
+            </div>
+
+            <!-- Recipient Name -->
+            <h2 class="text-2xl sm:text-4xl font-bold text-white mb-6">
+                <span id="dearPrefix">يا</span> <span id="displayRecipient" class="accent-text underline decoration-white/20 underline-offset-8">أغلى الناس</span>
+            </h2>
+
+            <!-- Poetic Heartfelt Message Box starting with "سنة بتخلص وسنة جديدة بتبدأ" -->
+            <div class="max-w-2xl mx-auto bg-black/25 border border-white/10 rounded-2xl p-6 sm:p-8 mb-7 relative">
+                <i data-lucide="quote" class="w-7 h-7 accent-text opacity-40 mx-auto mb-3"></i>
+                <p id="displayMessage" class="font-poetic text-xl sm:text-2xl md:text-[26px] leading-relaxed sm:leading-loose text-slate-100 whitespace-pre-line">
+                    سنة بتخلص وسنة جديدة بتبدأ، وأجمل حاجة في 2026 إنها خلتك في حياتي. داخلين 2027 سوا وإحنا سند لبعض، يا رب تكون سنة جبر خاطر وتحقيق لكل أحلامنا وضحكتنا متفارقناش أبداً.
+                </p>
+                <div class="mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-300">
+                    <div class="flex flex-col sm:flex-row items-center gap-1.5">
+                        <span id="signatureLabel" class="text-xs text-slate-400">بكل الحب والتقدير،</span>
+                        <span id="displaySender" class="font-bold text-base sm:text-lg accent-text">من شخص يتمنى لك كل الخير</span>
+                    </div>
+
+                    <!-- Direct Copy Message Button inside Card -->
+                    <button id="btnCopyDisplayedMsg" type="button" onclick="copyCurrentMessage(this)" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white flex items-center gap-1.5 transition active:scale-95">
+                        <i data-lucide="copy" class="w-3.5 h-3.5 accent-text"></i>
+                        <span id="btnCopyDisplayedMsgText">نسخ هذه الرسالة</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Centered Primary CTA Button ("ابعتها لشخص غالي عليك") -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button type="button" onclick="openCreatorModal()" class="accent-btn px-7 py-3.5 rounded-2xl text-sm sm:text-base flex items-center gap-2">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span id="btnSendBack">ابعتها لشخص غالي عليك</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Interactive 3 Shared Promises / Wishes Flip Cards for 2027 -->
+        <section class="mt-8 fade-in-up" style="animation-delay: 0.15s;">
+            <div class="text-center mb-5">
+                <h3 id="wishesSectionTitle" class="text-lg sm:text-xl font-bold text-white">3 أمنيات لينا في 2027</h3>
+                <p id="wishesSectionSub" class="text-xs sm:text-sm text-slate-400">اضغط على كل بطاقة لتكشف دعوة السنة الجديدة</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <!-- Card 1: أمنية النجاح -->
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-panel">
+                            <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/15 flex items-center justify-center mb-3">
+                                <i data-lucide="trophy" class="w-6 h-6 accent-text"></i>
+                            </div>
+                            <span id="card1FrontTitle" class="font-bold text-base">أمنية النجاح</span>
+                            <span id="card1FrontHint" class="text-[11px] text-slate-400 mt-1">اضغط للكشف</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <p id="card1BackText" class="text-xs sm:text-sm font-semibold leading-relaxed text-white my-auto">
+                                2027 في كل خطوة بتحلم بيها تتحقق لك، وتوصل لأعلى المراتب وأنت في أتم صحة وعافية.
+                            </p>
+                            <div class="flex items-center justify-center w-full pt-2 border-t border-white/10" onclick="event.stopPropagation()">
+                                <button type="button" onclick="copyCardWish('card1BackText', this)" class="w-full py-1.5 px-3 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold text-white flex items-center justify-center gap-1.5 transition">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span class="lbl-copy-card">نسخ الأمنية</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: أمنية راحة البال -->
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-panel">
+                            <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/15 flex items-center justify-center mb-3">
+                                <i data-lucide="sun" class="w-6 h-6 accent-text"></i>
+                            </div>
+                            <span id="card2FrontTitle" class="font-bold text-base">أمنية راحة البال</span>
+                            <span id="card2FrontHint" class="text-[11px] text-slate-400 mt-1">اضغط للكشف</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <p id="card2BackText" class="text-xs sm:text-sm font-semibold leading-relaxed text-white my-auto">
+                                سنة مليانة طمأنينة وستر، وجبر خاطر ينسيك أي تعب فات، ويعمل أيامك نور وسكينة.
+                            </p>
+                            <div class="flex items-center justify-center w-full pt-2 border-t border-white/10" onclick="event.stopPropagation()">
+                                <button type="button" onclick="copyCardWish('card2BackText', this)" class="w-full py-1.5 px-3 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold text-white flex items-center justify-center gap-1.5 transition">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span class="lbl-copy-card">نسخ الأمنية</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: أمنية اللمة الحلوة -->
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-panel">
+                            <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/15 flex items-center justify-center mb-3">
+                                <i data-lucide="heart" class="w-6 h-6 accent-text"></i>
+                            </div>
+                            <span id="card3FrontTitle" class="font-bold text-base">أمنية اللمة الحلوة</span>
+                            <span id="card3FrontHint" class="text-[11px] text-slate-400 mt-1">اضغط للكشف</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <p id="card3BackText" class="text-xs sm:text-sm font-semibold leading-relaxed text-white my-auto">
+                                نفضل دايماً مع بعض في فرح قبل الحزن، وتزيد ذكرياتنا الحلوة سنة ورا سنة.
+                            </p>
+                            <div class="flex items-center justify-center w-full pt-2 border-t border-white/10" onclick="event.stopPropagation()">
+                                <button type="button" onclick="copyCardWish('card3BackText', this)" class="w-full py-1.5 px-3 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold text-white flex items-center justify-center gap-1.5 transition">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span class="lbl-copy-card">نسخ الأمنية</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Sky Wish Lantern Launcher -->
+        <section class="mt-8 glass-panel rounded-3xl p-6 sm:p-8 text-center fade-in-up" style="animation-delay: 0.25s;">
+            <div class="max-w-xl mx-auto">
+                <div class="inline-flex items-center gap-2 text-xs font-bold accent-text uppercase tracking-wider mb-2">
+                    <i data-lucide="flame" class="w-4 h-4"></i>
+                    <span id="lanternBadge">2027 في سماء أمنيتك</span>
+                </div>
+                <h3 id="lanternTitle" class="text-lg sm:text-xl font-bold mb-2">أطلق أمنيتك في سماء 2027</h3>
+                <p id="lanternSub" class="text-xs sm:text-sm text-slate-400 mb-4">اكتب أمنية تتمنى تتحقق ليكم سوا وشوفها بتطير في السماء</p>
+
+                <form onsubmit="launchWishLantern(event)" class="flex flex-col sm:flex-row gap-2.5">
+                    <input id="wishInput" type="text" maxlength="65" required
+                        placeholder="مثال: نسافر سوا ونحقق كل أحلامنا في 2027..."
+                        class="flex-1 bg-white/5 border border-white/15 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 transition">
+                    <button type="submit" class="accent-btn px-6 py-3 rounded-2xl text-sm flex items-center justify-center gap-2 shrink-0">
+                        <i data-lucide="send-horizontal" class="w-4 h-4"></i>
+                        <span id="launchBtnText">إطلاق الأمنية</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CREATOR / CUSTOMIZER MODAL ("اصنع نسختك") -->
+    <div id="creatorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md overflow-y-auto">
+        <div class="glass-panel w-full max-w-lg rounded-3xl p-6 sm:p-8 relative my-auto border border-white/20 shadow-2xl">
+            <!-- Close Button -->
+            <button type="button" onclick="closeCreatorModal()" class="absolute top-5 left-5 rtl:left-5 rtl:right-auto ltr:right-5 ltr:left-auto p-2 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="mb-6">
+                <span class="text-xs font-bold accent-text uppercase tracking-wider" id="modalTag">شارك الفرحة</span>
+                <h2 id="modalTitle" class="text-2xl font-black text-white mt-1">اصنع نسختك</h2>
+                <p id="modalSub" class="text-xs sm:text-sm text-slate-400 mt-1">اكتب اسم الشخص الغالي ورسالتك، وخصّص رابط الأغنية وثانية البداية ثم انسخ الرابط أو الرسالة.</p>
+            </div>
+
+            <form id="customizerForm" onsubmit="generateAndShare(event)" class="space-y-4">
+                <!-- Recipient & Sender Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label id="lblTo" class="block text-xs font-semibold text-slate-300 mb-1.5">إلى (اسم الشخص الغالي) *</label>
+                        <input id="inputTo" type="text" required maxlength="35" placeholder="مثال: أحمد / سارة / أمي"
+                            class="w-full bg-white/5 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                    </div>
+                    <div>
+                        <label id="lblFrom" class="block text-xs font-semibold text-slate-300 mb-1.5">من (اسمك) *</label>
+                        <input id="inputFrom" type="text" required maxlength="35" placeholder="مثال: محمد / أخوك"
+                            class="w-full bg-white/5 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                    </div>
+                </div>
+
+                <!-- Relationship Selector -->
+                <div>
+                    <label id="lblRelation" class="block text-xs font-semibold text-slate-300 mb-1.5">صلة القرابة / المحبة</label>
+                    <select id="inputRelation" class="w-full bg-slate-900/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                        <option value="صديق العمر ورفيق الدرب">صديق العمر ورفيق الدرب</option>
+                        <option value="أغلى الناس على قلبي">أغلى الناس على قلبي</option>
+                        <option value="أخي وسندي في الدنيا">أخي وسندي في الدنيا</option>
+                        <option value="أختي ونور حياتي">أختي ونور حياتي</option>
+                        <option value="عائلتي الغالية">عائلتي الغالية</option>
+                        <option value="شريك الحياة والروح">شريك الحياة والروح</option>
+                    </select>
+                </div>
+
+                <!-- Custom Song URL & Start Second -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2">
+                        <label id="lblSongUrl" class="block text-xs font-semibold text-slate-300 mb-1.5">رابط الأغنية (MP3 / رابط صوتي مباشر)</label>
+                        <input id="inputSongUrl" type="url" placeholder="https://example.com/song.mp3 (اختياري)"
+                            class="w-full bg-white/5 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                    </div>
+                    <div>
+                        <label id="lblSongStart" class="block text-xs font-semibold text-slate-300 mb-1.5">ثانية البداية</label>
+                        <input id="inputSongStart" type="number" min="0" max="7200" value="55"
+                            class="w-full bg-white/5 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                    </div>
+                </div>
+
+                <!-- Quick Message Presets -->
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                        <label id="lblMsg" class="text-xs font-semibold text-slate-300">رسالتك لـ 2027</label>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="applyPreset(0)" class="text-[11px] px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-slate-200 transition">صديق</button>
+                            <button type="button" onclick="applyPreset(1)" class="text-[11px] px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-slate-200 transition">عائلة</button>
+                            <button type="button" onclick="applyPreset(2)" class="text-[11px] px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-slate-200 transition">حبيب/شريك</button>
+                            <button type="button" onclick="copyModalRawMessage(this)" class="text-[11px] px-2 py-0.5 rounded-md bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-200 font-bold flex items-center gap-1 transition">
+                                <i data-lucide="copy" class="w-3 h-3"></i>
+                                <span id="lblCopyDraft">نسخ النص</span>
+                            </button>
+                        </div>
+                    </div>
+                    <textarea id="inputMsg" rows="3" required maxlength="320"
+                        class="w-full bg-white/5 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 leading-relaxed"
+                        placeholder="اكتب كلام من قلبك..."></textarea>
+                </div>
+
+                <!-- Theme Picker inside Modal -->
+                <div>
+                    <label id="lblTheme" class="block text-xs font-semibold text-slate-300 mb-2">اختر لون البطاقة</label>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button type="button" onclick="setTheme('gold')" class="py-2 px-2 rounded-xl border border-amber-400/40 bg-amber-500/10 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 transition">ذهبي ملكي</button>
+                        <button type="button" onclick="setTheme('emerald')" class="py-2 px-2 rounded-xl border border-emerald-400/40 bg-emerald-500/10 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition">زمردي</button>
+                        <button type="button" onclick="setTheme('rose')" class="py-2 px-2 rounded-xl border border-rose-400/40 bg-rose-500/10 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 transition">وردي دافئ</button>
+                        <button type="button" onclick="setTheme('celestial')" class="py-2 px-2 rounded-xl border border-sky-400/40 bg-sky-500/10 text-xs font-semibold text-sky-300 hover:bg-sky-500/20 transition">بنفسجي كوني</button>
+                    </div>
+                </div>
+
+                <!-- Action Buttons: Copy Full Message, Copy Custom Link, Live Preview & WhatsApp -->
+                <div class="pt-2 space-y-2.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button type="button" onclick="copyFormattedMessageFromModal(this)" class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-95">
+                            <i data-lucide="copy" class="w-4 h-4 accent-text"></i>
+                            <span id="btnCopyFullMsg">نسخ الرسالة كاملة</span>
+                        </button>
+
+                        <button type="submit" id="btnCopyLinkSubmit" class="accent-btn py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2">
+                            <i data-lucide="link" class="w-4 h-4"></i>
+                            <span id="btnCopyLink">نسخ الرابط المخصص</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="previewCardImmediately()" class="py-2.5 px-3 rounded-xl glass-panel hover:bg-white/10 text-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="eye" class="w-4 h-4 accent-text"></i>
+                            <span id="btnLivePreview">معاينة فورية</span>
+                        </button>
+
+                        <button type="button" onclick="shareWhatsApp()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="share-2" class="w-4 h-4"></i>
+                            <span id="btnWhatsapp">إرسال واتساب</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. STATE, HIDDEN AUDIO & BILINGUAL DICTIONARY
+        // ==========================================
+        let currentLang = 'ar';
+        let currentTheme = 'gold';
+        let soundEnabled = true;
+        let audioCtx = null;
+        let bgSongEl = null;
+        let songStartedOnCapsuleOpen = false;
+        let audioCandidateIndex = 0;
+
+        // Default fallback audio files and start time (55 seconds)
+        const DEFAULT_AUDIO_CANDIDATES = [
+            "ikhwa.mp3",
+            "Albumaty.Com_abrahym_alhkmi_akhwat.mp3",
+            "song.mp3"
+        ];
+        const DEFAULT_SONG_START_SEC = 55;
+
+        let activeSongSources = [...DEFAULT_AUDIO_CANDIDATES];
+        let activeSongStartSec = DEFAULT_SONG_START_SEC;
+
+        const presetsAr = [
+            "سنة بتخلص وسنة جديدة بتبدأ، وأجمل حاجة في 2026 إنها خلتك في حياتي. داخلين 2027 سوا وإحنا سند لبعض، يا رب تكون سنة جبر خاطر وتحقيق لكل أحلامنا وضحكتنا متفارقناش أبداً.",
+            "سنة بتخلص وسنة جديدة بتبدأ، وكل سنة وأنت بخير وصحة وستر يا أغلى الناس. وجودك في حياتي هو أكبر نعمة، وداخلين 2027 بدعوة من القلب إن ربنا يحفظك ليا ويملى بيتك فرح وسعادة.",
+            "سنة بتخلص وسنة جديدة بتبدأ، وبداية 2027 أجمل بوجودك جنبي. كل سنة وأنت نبض قلبي وأجمل أقداري، ربنا يجمعنا دايماً على الخير ويحقق لينا كل اللي بنتمناه سوا."
+        ];
+
+        const presetsEn = [
+            "A year ends and a new year begins, and the best part is having you by my side. Stepping into 2027 together—may it bring us endless joy, success, and unforgettable memories.",
+            "A year ends and a new year begins. Wishing you health, peace, and endless blessings in 2027. Having you in my life is my greatest gift.",
+            "A year ends and a new year begins, and stepping into 2027 with you makes everything brighter. Here's to another year of laughter and shared dreams."
+        ];
+
+        const i18n = {
+            ar: {
+                brandTitle: "داخلين 2027 سوا",
+                headerSendBtnText: "اصنع نسختك",
+                countdownLabel: "العد التنازلي لبداية 2027:",
+                capsuleBadge: "رسالة خاصة لأغلى الناس",
+                tapToOpenText: "اضغط لفتح الرسالة",
+                enteringYearSubtitle: "داخلين مع بعض سنة",
+                dearPrefix: "يا",
+                signatureLabel: "بكل الحب والتقدير،",
+                btnSendBack: "ابعتها لشخص غالي عليك",
+                btnCopyDisplayedMsgText: "نسخ هذه الرسالة",
+                wishesSectionTitle: "3 أمنيات لينا في 2027",
+                wishesSectionSub: "اضغط على كل بطاقة لتكشف دعوة السنة الجديدة",
+                card1FrontTitle: "أمنية النجاح",
+                card1FrontHint: "اضغط للكشف",
+                card1BackText: "2027 في كل خطوة بتحلم بيها تتحقق لك، وتوصل لأعلى المراتب وأنت في أتم صحة وعافية.",
+                card2FrontTitle: "أمنية راحة البال",
+                card2FrontHint: "اضغط للكشف",
+                card2BackText: "سنة مليانة طمأنينة وستر، وجبر خاطر ينسيك أي تعب فات، ويعمل أيامك نور وسكينة.",
+                card3FrontTitle: "أمنية اللمة الحلوة",
+                card3FrontHint: "اضغط للكشف",
+                card3BackText: "نفضل دايماً مع بعض في فرح قبل الحزن، وتزيد ذكرياتنا الحلوة سنة ورا سنة.",
+                lanternBadge: "2027 في سماء أمنيتك",
+                lanternTitle: "أطلق أمنيتك في سماء 2027",
+                lanternSub: "اكتب أمنية تتمنى تتحقق ليكم سوا وشوفها بتطير في السماء",
+                launchBtnText: "إطلاق الأمنية",
+                wishPlaceholder: "مثال: نسافر سوا ونحقق كل أحلامنا في 2027...",
+                modalTag: "شارك الفرحة",
+                modalTitle: "اصنع نسختك",
+                modalSub: "اكتب اسم الشخص الغالي ورسالتك، وخصّص رابط الأغنية وثانية البداية ثم انسخ الرابط أو الرسالة.",
+                lblTo: "إلى (اسم الشخص الغالي) *",
+                lblFrom: "من (اسمك) *",
+                lblRelation: "صلة القرابة / المحبة",
+                lblSongUrl: "رابط الأغنية (MP3 / رابط صوتي مباشر)",
+                lblSongStart: "ثانية البداية",
+                lblMsg: "رسالتك لـ 2027",
+                lblCopyDraft: "نسخ النص",
+                lblTheme: "اختر لون البطاقة",
+                btnCopyFullMsg: "نسخ الرسالة كاملة",
+                btnCopyLink: "نسخ الرابط المخصص",
+                btnLivePreview: "معاينة فورية",
+                btnWhatsapp: "إرسال واتساب",
+                toastCopiedMsg: "تم النسخ! ✓",
+                toastCopiedLink: "تم النسخ! ✓",
+                toastLantern: "أمنيتك الآن تضيء سماء 2027 ✨"
+            },
+            en: {
+                brandTitle: "Into 2027 Together",
+                headerSendBtnText: "Create Your Edition",
+                countdownLabel: "Countdown to 2027:",
+                capsuleBadge: "A Special Note For Loved Ones",
+                tapToOpenText: "Tap to Open Capsule",
+                enteringYearSubtitle: "Stepping Together Into",
+                dearPrefix: "Dear",
+                signatureLabel: "With warmth & gratitude,",
+                btnSendBack: "Send to Someone Special",
+                btnCopyDisplayedMsgText: "Copy This Message",
+                wishesSectionTitle: "3 Wishes For Us in 2027",
+                wishesSectionSub: "Tap each card to reveal the New Year prayer",
+                card1FrontTitle: "Wish for Success",
+                card1FrontHint: "Tap to Reveal",
+                card1BackText: "All that comes true for us in 2027 in every step you take, reaching the highest ranks in full health and wellness.",
+                card2FrontTitle: "Wish for Peace of Mind",
+                card2FrontHint: "Tap to Reveal",
+                card2BackText: "A year filled with tranquility, protection, and comfort that heals past fatigue and fills your days with light and serenity.",
+                card3FrontTitle: "Wish for Sweet Gatherings",
+                card3FrontHint: "Tap to Reveal",
+                card3BackText: "May we always stay together through thick and thin, creating even more beautiful memories year after year.",
+                lanternBadge: "2027 In Your Wish Sky",
+                lanternTitle: "Release Your Wish Into 2027 Sky",
+                lanternSub: "Type a shared dream and watch it rise as a glowing lantern",
+                launchBtnText: "Release Wish",
+                wishPlaceholder: "e.g., Traveling together and achieving our goals in 2027...",
+                modalTag: "Spread the Joy",
+                modalTitle: "Create Your Edition",
+                modalSub: "Enter their name and your message, customize the song URL & start second, then copy the link or message.",
+                lblTo: "To (Recipient's Name) *",
+                lblFrom: "From (Your Name) *",
+                lblRelation: "Bond / Relationship",
+                lblSongUrl: "Song URL (MP3 / Direct Audio)",
+                lblSongStart: "Start Second",
+                lblMsg: "Your 2027 Message",
+                lblCopyDraft: "Copy Text",
+                lblTheme: "Card Color Theme",
+                btnCopyFullMsg: "Copy Full Message",
+                btnCopyLink: "Copy Custom Link",
+                btnLivePreview: "Live Preview",
+                btnWhatsapp: "Send WhatsApp",
+                toastCopiedMsg: "Copied! ✓",
+                toastCopiedLink: "Copied! ✓",
+                toastLantern: "Your wish is rising into the 2027 sky ✨"
+            }
+        };
+
+        let greetingData = {
+            to: "أغلى الناس",
+            from: "شخص يتمنى لك كل الخير",
+            rel: "صديق العمر ورفيق الدرب",
+            msg: presetsAr[0],
+            song: "",
+            start: DEFAULT_SONG_START_SEC,
+            theme: "gold",
+            lang: "ar"
+        };
+
+        // ==========================================
+        // 2. INITIALIZATION & URL PARAMETER PARSING
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            bgSongEl = document.getElementById('hiddenBgSong');
+            setupHiddenAudioListeners();
+            lucide.createIcons();
+            parseURLParameters();
+            configureSongFromData();
+            applyGreetingDataToUI();
+            startCountdown();
+            initSkyCanvas();
+        });
+
+        function setupHiddenAudioListeners() {
+            if (!bgSongEl) return;
+
+            bgSongEl.addEventListener('loadedmetadata', () => {
+                if (songStartedOnCapsuleOpen && !isNaN(bgSongEl.duration) && bgSongEl.duration > activeSongStartSec) {
+                    try {
+                        bgSongEl.currentTime = activeSongStartSec;
+                    } catch (err) {}
+                }
+            });
+
+            // Automatically fall back to default audio candidates if a custom link fails to load
+            bgSongEl.addEventListener('error', () => {
+                audioCandidateIndex++;
+                if (audioCandidateIndex < activeSongSources.length) {
+                    bgSongEl.src = activeSongSources[audioCandidateIndex];
+                    bgSongEl.load();
+                    if (songStartedOnCapsuleOpen) {
+                        attemptPlayHiddenSong();
+                    }
+                } else if (songStartedOnCapsuleOpen) {
+                    playGracefulFallbackChime();
+                }
+            });
+
+            const unlockOnce = () => {
+                if (songStartedOnCapsuleOpen && bgSongEl && bgSongEl.paused && soundEnabled) {
+                    bgSongEl.muted = false;
+                    bgSongEl.play().catch(() => {});
+                }
+            };
+            document.addEventListener('pointerdown', unlockOnce, { passive: true });
+            document.addEventListener('keydown', unlockOnce, { passive: true });
+        }
+
+        function configureSongFromData() {
+            const customUrl = (greetingData.song || "").trim();
+            const parsedStart = parseInt(greetingData.start, 10);
+            activeSongStartSec = (!isNaN(parsedStart) && parsedStart >= 0) ? parsedStart : DEFAULT_SONG_START_SEC;
+
+            if (customUrl) {
+                activeSongSources = [customUrl, ...DEFAULT_AUDIO_CANDIDATES];
+            } else {
+                activeSongSources = [...DEFAULT_AUDIO_CANDIDATES];
+            }
+
+            audioCandidateIndex = 0;
+            if (bgSongEl && activeSongSources.length > 0) {
+                bgSongEl.src = activeSongSources[0];
+                bgSongEl.load();
+            }
+        }
+
+        function attemptPlayHiddenSong() {
+            if (!bgSongEl) return;
+            try {
+                bgSongEl.loop = true;
+                bgSongEl.muted = false;
+                const targetTime = (!isNaN(bgSongEl.duration) && bgSongEl.duration > 0)
+                    ? Math.min(activeSongStartSec, Math.max(0, bgSongEl.duration - 1))
+                    : activeSongStartSec;
+                bgSongEl.currentTime = targetTime;
+
+                const playPromise = bgSongEl.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(() => {
+                        bgSongEl.muted = true;
+                        bgSongEl.play().catch(() => {
+                            playGracefulFallbackChime();
+                        });
+                    });
+                }
+            } catch (err) {
+                playGracefulFallbackChime();
+            }
+        }
+
+        function parseURLParameters() {
+            const params = new URLSearchParams(window.location.search);
+            try {
+                if (params.has('to') && params.get('to').trim()) greetingData.to = decodeURIComponent(params.get('to'));
+                if (params.has('from') && params.get('from').trim()) greetingData.from = decodeURIComponent(params.get('from'));
+                if (params.has('rel') && params.get('rel').trim()) greetingData.rel = decodeURIComponent(params.get('rel'));
+                if (params.has('msg') && params.get('msg').trim()) greetingData.msg = decodeURIComponent(params.get('msg'));
+                if (params.has('song')) greetingData.song = decodeURIComponent(params.get('song'));
+                if (params.has('start') && params.get('start').trim()) {
+                    const sec = parseInt(decodeURIComponent(params.get('start')), 10);
+                    if (!isNaN(sec) && sec >= 0) greetingData.start = sec;
+                }
+                if (params.has('theme') && params.get('theme').trim()) greetingData.theme = params.get('theme');
+                if (params.has('lang') && params.get('lang').trim()) greetingData.lang = params.get('lang');
+            } catch (e) {
+                if (params.has('to')) greetingData.to = params.get('to');
+                if (params.has('from')) greetingData.from = params.get('from');
+                if (params.has('rel')) greetingData.rel = params.get('rel');
+                if (params.has('msg')) greetingData.msg = params.get('msg');
+                if (params.has('song')) greetingData.song = params.get('song');
+                if (params.has('start')) {
+                    const sec = parseInt(params.get('start'), 10);
+                    if (!isNaN(sec) && sec >= 0) greetingData.start = sec;
+                }
+            }
+
+            setTheme(greetingData.theme, false);
+            if (greetingData.lang !== currentLang) {
+                toggleLanguage(greetingData.lang);
+            }
+        }
+
+        function applyGreetingDataToUI() {
+            document.getElementById('sealedRecipientName').textContent = greetingData.to;
+            document.getElementById('sealedSenderName').textContent = greetingData.from;
+
+            document.getElementById('displayRecipient').textContent = greetingData.to;
+            document.getElementById('displaySender').textContent = greetingData.from;
+            document.getElementById('displayRelation').textContent = greetingData.rel;
+            document.getElementById('displayMessage').textContent = greetingData.msg;
+
+            document.getElementById('inputTo').value = greetingData.to === "أغلى الناس" ? "" : greetingData.to;
+            document.getElementById('inputFrom').value = greetingData.from === "شخص يتمنى لك كل الخير" ? "" : greetingData.from;
+            document.getElementById('inputMsg').value = greetingData.msg;
+            document.getElementById('inputSongUrl').value = greetingData.song || "";
+            document.getElementById('inputSongStart').value = greetingData.start;
+        }
+
+        // ==========================================
+        // 3. CAPSULE OPENING & HIDDEN SONG PLAYBACK
+        // ==========================================
+        function openCapsule() {
+            const sealedStage = document.getElementById('sealedCapsuleStage');
+            const mainStage = document.getElementById('mainGreetingStage');
+
+            startHiddenSongFromBeat();
+
+            sealedStage.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            sealedStage.style.opacity = '0';
+            sealedStage.style.transform = 'scale(1.08)';
+
+            setTimeout(() => {
+                sealedStage.classList.add('hidden');
+                mainStage.classList.remove('hidden');
+                triggerGrandFireworks();
+                lucide.createIcons();
+            }, 480);
+        }
+
+        function startHiddenSongFromBeat() {
+            songStartedOnCapsuleOpen = true;
+            soundEnabled = true;
+            updateSoundIcon();
+
+            if (!bgSongEl) {
+                bgSongEl = document.getElementById('hiddenBgSong');
+            }
+
+            if (!bgSongEl) {
+                playGracefulFallbackChime();
+                return;
+            }
+
+            if (!bgSongEl.getAttribute('src') && activeSongSources.length > 0) {
+                audioCandidateIndex = 0;
+                bgSongEl.src = activeSongSources[0];
+            }
+
+            attemptPlayHiddenSong();
+        }
+
+        function flipCard(cardEl) {
+            cardEl.classList.toggle('flipped');
+            playSoftSparkleSound();
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            updateSoundIcon();
+
+            if (bgSongEl) {
+                if (soundEnabled) {
+                    bgSongEl.muted = false;
+                    if (bgSongEl.paused && songStartedOnCapsuleOpen) {
+                        bgSongEl.play().catch(() => {});
+                    }
+                    playSoftSparkleSound();
+                } else {
+                    bgSongEl.muted = true;
+                }
+            } else if (soundEnabled) {
+                playSoftSparkleSound();
+            }
+        }
+
+        function updateSoundIcon() {
+            const icon = document.getElementById('soundIcon');
+            if (icon) {
+                icon.setAttribute('data-lucide', soundEnabled ? 'volume-2' : 'volume-x');
+                lucide.createIcons();
+            }
+        }
+
+        function playGracefulFallbackChime() {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.14);
+
+                    gain.gain.setValueAtTime(0.001, audioCtx.currentTime + idx * 0.14);
+                    gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + idx * 0.14 + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + idx * 0.14 + 1.2);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(audioCtx.currentTime + idx * 0.14);
+                    osc.stop(audioCtx.currentTime + idx * 0.14 + 1.25);
+                });
+            } catch (e) {}
+        }
+
+        function playSoftSparkleSound() {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.25);
+                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.32);
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // 4. THEME & LANGUAGE SWITCHERS
+        // ==========================================
+        function setTheme(themeName, updateData = true) {
+            currentTheme = themeName;
+            if (updateData) greetingData.theme = themeName;
+            document.body.setAttribute('data-theme', themeName);
+        }
+
+        function toggleLanguage(forceLang = null) {
+            currentLang = forceLang ? forceLang : (currentLang === 'ar' ? 'en' : 'ar');
+            greetingData.lang = currentLang;
+
+            const htmlEl = document.documentElement;
+            htmlEl.setAttribute('lang', currentLang);
+            htmlEl.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+            document.getElementById('langToggleBtn').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+
+            const dict = i18n[currentLang];
+            Object.keys(dict).forEach(key => {
+                const el = document.getElementById(key);
+                if (el) el.textContent = dict[key];
+            });
+
+            document.querySelectorAll('.lbl-copy-card').forEach(el => {
+                el.textContent = currentLang === 'ar' ? 'نسخ الأمنية' : 'Copy Wish';
+            });
+
+            document.getElementById('wishInput').placeholder = dict.wishPlaceholder;
+
+            if (currentLang === 'en' && greetingData.to === "أغلى الناس") {
+                greetingData.to = "Someone Special";
+                greetingData.from = "A Dear Friend";
+                greetingData.rel = "Dear Friend & Soulmate";
+                greetingData.msg = presetsEn[0];
+                applyGreetingDataToUI();
+            } else if (currentLang === 'ar' && greetingData.to === "Someone Special") {
+                greetingData.to = "أغلى الناس";
+                greetingData.from = "شخص يتمنى لك كل الخير";
+                greetingData.rel = "صديق العمر ورفيق الدرب";
+                greetingData.msg = presetsAr[0];
+                applyGreetingDataToUI();
+            }
+        }
+
+        // ==========================================
+        // 5. LIVE COUNTDOWN TO JAN 1, 2027
+        // ==========================================
+        function startCountdown() {
+            const targetDate = new Date('January 1, 2027 00:00:00').getTime();
+            const displayEl = document.getElementById('miniCountdown');
+
+            function update() {
+                const now = new Date().getTime();
+                const diff = targetDate - now;
+
+                if (diff <= 0) {
+                    displayEl.textContent = currentLang === 'ar' ? "أهلاً 2027! 🎉" : "Happy 2027! 🎉";
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+                displayEl.textContent = `${days}d : ${String(hours).padStart(2, '0')}h : ${String(mins).padStart(2, '0')}m : ${String(secs).padStart(2, '0')}s`;
+            }
+
+            update();
+            setInterval(update, 1000);
+        }
+
+        // ==========================================
+        // 6. CREATOR MODAL & SHAREABLE URL GENERATOR
+        // ==========================================
+        function openCreatorModal() {
+            const modal = document.getElementById('creatorModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCreatorModal() {
+            const modal = document.getElementById('creatorModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function applyPreset(index) {
+            const list = currentLang === 'ar' ? presetsAr : presetsEn;
+            document.getElementById('inputMsg').value = list[index];
+        }
+
+        function buildShareableURL() {
+            const toVal = document.getElementById('inputTo').value.trim() || greetingData.to;
+            const fromVal = document.getElementById('inputFrom').value.trim() || greetingData.from;
+            const relVal = document.getElementById('inputRelation').value;
+            const msgVal = document.getElementById('inputMsg').value.trim() || greetingData.msg;
+            const songVal = document.getElementById('inputSongUrl').value.trim();
+            const startRaw = parseInt(document.getElementById('inputSongStart').value, 10);
+            const startVal = (!isNaN(startRaw) && startRaw >= 0) ? startRaw : DEFAULT_SONG_START_SEC;
+
+            greetingData = {
+                to: toVal,
+                from: fromVal,
+                rel: relVal,
+                msg: msgVal,
+                song: songVal,
+                start: startVal,
+                theme: currentTheme,
+                lang: currentLang
+            };
+
+            configureSongFromData();
+            applyGreetingDataToUI();
+
+            const url = new URL(window.location.href.split('?')[0]);
+            url.searchParams.set('to', greetingData.to);
+            url.searchParams.set('from', greetingData.from);
+            url.searchParams.set('rel', greetingData.rel);
+            url.searchParams.set('msg', greetingData.msg);
+            if (greetingData.song) {
+                url.searchParams.set('song', greetingData.song);
+            }
+            url.searchParams.set('start', String(greetingData.start));
+            url.searchParams.set('theme', greetingData.theme);
+            url.searchParams.set('lang', greetingData.lang);
+
+            try {
+                window.history.replaceState({}, '', url.toString());
+            } catch (err) {}
+            return url.toString();
+        }
+
+        function formatGreetingMessageForCopy(toName, fromName, relationText, bodyText, includeUrl = '') {
+            if (currentLang === 'ar') {
+                let formatted = `✨ إلى: ${toName} (${relationText})\n\n"${bodyText}"\n\n— مع خالص المحبة: ${fromName} ❤️\n🎉 داخلين 2027 سوا`;
+                if (includeUrl) formatted += `\n\nافتح هديتك التفاعلية من هنا:\n${includeUrl}`;
+                return formatted;
+            } else {
+                let formatted = `✨ To: ${toName} (${relationText})\n\n"${bodyText}"\n\n— With love: ${fromName} ❤️\n🎉 Stepping Into 2027 Together`;
+                if (includeUrl) formatted += `\n\nOpen your interactive capsule here:\n${includeUrl}`;
+                return formatted;
+            }
+        }
+
+        async function copyTextToClipboard(text, triggerButton = null, customToastMsg = null) {
+            let copied = false;
+
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    copied = true;
+                } catch (err) {
+                    copied = false;
+                }
+            }
+
+            if (!copied) {
+                try {
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = text;
+                    tempInput.setAttribute('readonly', '');
+                    tempInput.style.position = 'fixed';
+                    tempInput.style.top = '0';
+                    tempInput.style.left = '-9999px';
+                    tempInput.style.opacity = '0';
+                    document.body.appendChild(tempInput);
+
+                    tempInput.focus();
+                    tempInput.select();
+                    tempInput.setSelectionRange(0, 99999);
+
+                    copied = document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+                } catch (err) {
+                    copied = false;
+                }
+            }
+
+            if (triggerButton) {
+                const originalHTML = triggerButton.innerHTML;
+                triggerButton.classList.add('copy-success-state');
+                triggerButton.innerHTML = currentLang === 'ar'
+                    ? `<span>تم النسخ! ✓</span>`
+                    : `<span>Copied! ✓</span>`;
+
+                setTimeout(() => {
+                    triggerButton.classList.remove('copy-success-state');
+                    triggerButton.innerHTML = originalHTML;
+                    lucide.createIcons();
+                }, 2000);
+            }
+
+            playSoftSparkleSound();
+            showToast(customToastMsg || i18n[currentLang].toastCopiedMsg);
+            return copied;
+        }
+
+        function copyCurrentMessage(btnEl) {
+            const fullText = formatGreetingMessageForCopy(
+                greetingData.to,
+                greetingData.from,
+                greetingData.rel,
+                greetingData.msg
+            );
+            copyTextToClipboard(fullText, btnEl, i18n[currentLang].toastCopiedMsg);
+        }
+
+        function copyCardWish(elementId, btnEl) {
+            const textEl = document.getElementById(elementId);
+            if (!textEl) return;
+            const wishMsg = textEl.textContent.trim();
+            const fullText = currentLang === 'ar'
+                ? `✨ ${wishMsg}\n\n🎉 كل سنة وإحنا طيبين وداخلين 2027 سوا ❤️`
+                : `✨ ${wishMsg}\n\n🎉 Happy New Year 2027! ❤️`;
+            copyTextToClipboard(fullText, btnEl, i18n[currentLang].toastCopiedMsg);
+        }
+
+        function copyModalRawMessage(btnEl) {
+            const rawMsg = document.getElementById('inputMsg').value.trim();
+            if (!rawMsg) return;
+            copyTextToClipboard(rawMsg, btnEl, i18n[currentLang].toastCopiedMsg);
+        }
+
+        function copyFormattedMessageFromModal(btnEl) {
+            const toVal = document.getElementById('inputTo').value.trim() || greetingData.to;
+            const fromVal = document.getElementById('inputFrom').value.trim() || greetingData.from;
+            const relVal = document.getElementById('inputRelation').value;
+            const msgVal = document.getElementById('inputMsg').value.trim() || greetingData.msg;
+            const shareUrl = buildShareableURL();
+
+            const fullText = formatGreetingMessageForCopy(toVal, fromVal, relVal, msgVal, shareUrl);
+            copyTextToClipboard(fullText, btnEl, i18n[currentLang].toastCopiedMsg);
+        }
+
+        function previewCardImmediately() {
+            buildShareableURL();
+            closeCreatorModal();
+            document.getElementById('sealedCapsuleStage').classList.add('hidden');
+            document.getElementById('mainGreetingStage').classList.remove('hidden');
+            startHiddenSongFromBeat();
+            triggerGrandFireworks();
+            lucide.createIcons();
+        }
+
+        function generateAndShare(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('btnCopyLinkSubmit');
+            const shareUrl = buildShareableURL();
+            copyTextToClipboard(shareUrl, submitBtn, i18n[currentLang].toastCopiedLink);
+
+            setTimeout(() => {
+                closeCreatorModal();
+                document.getElementById('sealedCapsuleStage').classList.add('hidden');
+                document.getElementById('mainGreetingStage').classList.remove('hidden');
+                startHiddenSongFromBeat();
+                triggerGrandFireworks();
+                lucide.createIcons();
+            }, 650);
+        }
+
+        function shareWhatsApp() {
+            const form = document.getElementById('customizerForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            const shareUrl = buildShareableURL();
+            const text = currentLang === 'ar'
+                ? `✨ رسالة خاصة ليك يا ${greetingData.to} بمناسبة دخولنا سنة 2027 سوا ❤️\n\n"${greetingData.msg}"\n\nافتح هديتك التفاعلية من هنا:\n${shareUrl}`
+                : `✨ A special 2027 New Year message for you, ${greetingData.to} ❤️\n\n"${greetingData.msg}"\n\nOpen your capsule here:\n${shareUrl}`;
+
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function showToast(msg) {
+            const banner = document.getElementById('toastBanner');
+            document.getElementById('toastMessage').textContent = msg;
+            banner.classList.remove('opacity-0', '-translate-y-4');
+            banner.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                banner.classList.add('opacity-0', '-translate-y-4');
+                banner.classList.remove('opacity-100', 'translate-y-0');
+            }, 3400);
+        }
+
+        // ==========================================
+        // 7. CELESTIAL CANVAS: STARS, FIREWORKS & LANTERNS
+        // ==========================================
+        let canvas, ctx, width, height;
+        let stars = [];
+        let particles = [];
+        let lanterns = [];
+
+        function initSkyCanvas() {
+            canvas = document.getElementById('skyCanvas');
+            ctx = canvas.getContext('2d');
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            for (let i = 0; i < 110; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 1.6 + 0.3,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.015 + 0.005
+                });
+            }
+
+            animateSky();
+        }
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        function getThemeColors() {
+            switch (currentTheme) {
+                case 'emerald': return ['#10b981', '#6ee7b7', '#ffffff', '#34d399'];
+                case 'rose': return ['#f43f5e', '#fda4af', '#ffffff', '#fb7185'];
+                case 'celestial': return ['#38bdf8', '#a855f7', '#ffffff', '#818cf8'];
+                default: return ['#f59e0b', '#fbbf24', '#ffffff', '#fde68a'];
+            }
+        }
+
+        function triggerGrandFireworks() {
+            const colors = getThemeColors();
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    const x = width * (0.2 + Math.random() * 0.6);
+                    const y = height * (0.15 + Math.random() * 0.4);
+                    createExplosion(x, y, colors[Math.floor(Math.random() * colors.length)]);
+                }, i * 260);
+            }
+        }
+
+        function createExplosion(x, y, color) {
+            const count = 48;
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 / count) * i;
+                const speed = Math.random() * 4.5 + 1.5;
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    color,
+                    size: Math.random() * 2.5 + 1
+                });
+            }
+        }
+
+        function launchWishLantern(e) {
+            e.preventDefault();
+            const input = document.getElementById('wishInput');
+            const wishText = input.value.trim();
+            if (!wishText) return;
+
+            lanterns.push({
+                x: width * (0.25 + Math.random() * 0.5),
+                y: height + 30,
+                vy: -(Math.random() * 1.1 + 1.2),
+                sway: Math.random() * 2,
+                text: wishText,
+                alpha: 1
+            });
+
+            input.value = '';
+            playSoftSparkleSound();
+            showToast(i18n[currentLang].toastLantern);
+        }
+
+        function animateSky() {
+            ctx.clearRect(0, 0, width, height);
+
+            stars.forEach(s => {
+                s.alpha += s.speed;
+                if (s.alpha > 1 || s.alpha < 0.15) s.speed = -s.speed;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+                ctx.fill();
+            });
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.045;
+                p.vx *= 0.98;
+                p.vy *= 0.98;
+                p.alpha -= 0.015;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = p.color;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            for (let i = lanterns.length - 1; i >= 0; i--) {
+                const l = lanterns[i];
+                l.y += l.vy;
+                l.sway += 0.02;
+                const drawX = l.x + Math.sin(l.sway) * 18;
+
+                if (l.y < -80) {
+                    lanterns.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                const grad = ctx.createRadialGradient(drawX, l.y, 2, drawX, l.y, 35);
+                grad.addColorStop(0, 'rgba(251, 191, 36, 0.95)');
+                grad.addColorStop(0.5, 'rgba(245, 158, 11, 0.35)');
+                grad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(drawX, l.y, 35, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#fef3c7';
+                ctx.beginPath();
+                ctx.roundRect(drawX - 8, l.y - 11, 16, 22, 5);
+                ctx.fill();
+
+                ctx.font = '600 13px Cairo, Outfit, sans-serif';
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+                ctx.textAlign = 'center';
+                ctx.fillText(l.text, drawX, l.y + 30);
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animateSky);
+        }
+    </script>
+</body>
+</html>
